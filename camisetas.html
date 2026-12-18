@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Solicitação de Camiseta Oficial — XXI SGM 2027 | Paróquia São Judas Tadeu</title>
-  <link rel="stylesheet" href="./css/formularios.css?v=2" />
+  <link rel="stylesheet" href="./css/formularios.css?v=5" />
 </head>
 <body>
   <div id="barraDemo" class="aviso-demo oculto">
@@ -27,8 +27,24 @@
         <div style="font-size:2.8rem;">👕✅</div>
         <h2>Solicitação Registrada com Sucesso!</h2>
         <p id="resumoComprovanteTexto" style="margin-bottom:16px;color:var(--texto-suave);"></p>
-        <div id="detalhesComprovantePedido" style="background:var(--sgm-fundo);border:1px solid var(--borda);border-radius:12px;padding:14px;text-align:left;margin-bottom:18px;font-size:0.9rem;"></div>
-        <button type="button" class="botao-enviar" onclick="window.location.reload()">
+        <div id="detalhesComprovantePedido" style="background:var(--sgm-fundo);border:1px solid var(--borda);border-radius:12px;padding:14px;text-align:left;margin-bottom:14px;font-size:0.9rem;"></div>
+
+        <!-- Bloco fixo com PIX + Atalho WhatsApp também na tela de resumo -->
+        <div style="background:#FFFDF5;border:1.5px solid var(--sgm-dourado);border-radius:12px;padding:14px;margin-bottom:16px;text-align:center;">
+          <p style="font-size:0.9rem;color:var(--sgm-marrom-escuro);font-weight:700;margin-bottom:10px;">
+            Para confirmar o pedido da camiseta, faça o PIX para <strong>61986358794</strong> e mande o comprovante pelo WhatsApp:
+          </p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" class="botao-medidas" style="justify-content:center;padding:10px;" onclick="copiarChavePix(this)">
+              📋 Copiar Chave PIX: 61986358794
+            </button>
+            <a id="btnWhatsAppResumo" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#16A34A;color:#FFFFFF;text-decoration:none;font-weight:800;padding:13px 16px;border-radius:11px;font-size:0.96rem;">
+              💬 Chamar no WhatsApp e Enviar Comprovante
+            </a>
+          </div>
+        </div>
+
+        <button type="button" class="botao-enviar" style="background:var(--sgm-bege);box-shadow:none;border:1.5px solid var(--borda);" onclick="window.location.reload()">
           ➕ Fazer Outra Solicitação
         </button>
       </div>
@@ -155,7 +171,48 @@
     </div>
   </div>
 
-  <script src="./js/config-portal.js?v=4"></script>
+  <!-- Pop-up de Confirmação do Pedido: PIX + Atalho para Chamar no WhatsApp -->
+  <div id="modalConfirmacaoPix" class="modal-zoom oculto" role="dialog" aria-modal="true" aria-labelledby="tituloPopupPix">
+    <div class="modal-medidas-caixa" style="max-width:480px;text-align:center;">
+      <div style="font-size:2.6rem;line-height:1;margin-bottom:8px;">👕✅</div>
+      <h2 id="tituloPopupPix" style="font-size:1.3rem;color:var(--sucesso);margin-bottom:8px;">
+        Solicitação recebida!
+      </h2>
+      <p style="font-size:0.96rem;color:var(--texto);line-height:1.5;margin-bottom:14px;">
+        Para confirmar o pedido da camiseta, faça o <strong>PIX para 61986358794</strong> e mande o comprovante pelo <strong>WhatsApp</strong>.
+      </p>
+
+      <div style="background:var(--sgm-fundo);border:1.5px solid var(--sgm-dourado);border-radius:12px;padding:12px 14px;margin-bottom:14px;">
+        <div id="valorPopupPix" style="font-size:0.88rem;color:var(--texto-suave);margin-bottom:4px;"></div>
+        <div style="font-size:1.15rem;font-weight:800;color:var(--sgm-marrom-escuro);letter-spacing:0.03em;margin-bottom:8px;">
+          Chave PIX: 61986358794
+        </div>
+        <button type="button" class="botao-medidas" style="width:100%;justify-content:center;padding:9px 12px;" onclick="copiarChavePix(this)">
+          📋 Copiar Chave PIX (61986358794)
+        </button>
+      </div>
+
+      <a
+        id="btnWhatsAppPopup"
+        href="#"
+        target="_blank"
+        rel="noopener"
+        style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#16A34A;color:#FFFFFF;text-decoration:none;font-weight:800;font-size:1rem;padding:14px 16px;border-radius:12px;box-shadow:0 6px 16px rgba(22,163,74,0.3);margin-bottom:10px;"
+      >
+        💬 Abrir WhatsApp e Enviar Comprovante
+      </a>
+
+      <button
+        type="button"
+        onclick="fecharPopupPix()"
+        style="width:100%;background:transparent;border:1px solid var(--borda);color:var(--texto-suave);font-weight:700;font-size:0.86rem;padding:10px;border-radius:10px;cursor:pointer;"
+      >
+        Ver resumo do pedido
+      </button>
+    </div>
+  </div>
+
+  <script src="./js/config-portal.js?v=5"></script>
   <script>
     // Lista das peças que a pessoa está pedindo neste mesmo formulário (corte único Tradicional PP ao EXG)
     let pecasDoPedido = [
@@ -197,6 +254,21 @@
 
     function fecharModalMedidas() {
       document.getElementById("modalMedidas").classList.add("oculto");
+    }
+
+    function fecharPopupPix() {
+      document.getElementById("modalConfirmacaoPix").classList.add("oculto");
+    }
+
+    function copiarChavePix(botaoEl) {
+      const chave = CONFIG_SGM.PIX_CHAVE_CAMISETAS || "61986358794";
+      navigator.clipboard.writeText(chave).then(() => {
+        const original = botaoEl.textContent;
+        botaoEl.textContent = "✅ Chave PIX copiada: " + chave;
+        setTimeout(() => { botaoEl.textContent = original; }, 2800);
+      }).catch(() => {
+        window.prompt("Copie a chave PIX abaixo:", chave);
+      });
     }
 
     function iniciarFormularioCamisetas() {
@@ -376,7 +448,27 @@
           </div>
           <div style="font-size:1.05rem;color:var(--sgm-marrom-escuro);"><strong>Total do Pedido: ${CONFIG_SGM.moeda(calc.total)}</strong></div>
         `;
+
+        // Monta link direto do WhatsApp (61 98635-8794) já com os dados do pedido preenchidos para facilitar o envio do comprovante!
+        const resumoPecasZap = pecasDoPedido
+          .map((p) => `${p.cor.startsWith("Branca") ? "Branca" : "Azul-Marinho"} (Tam. ${p.tamanho})`)
+          .join(", ");
+        const msgComprovante =
+          `Olá! Fiz minha solicitação de camiseta do XXI SGM e estou entrando em contato para enviar o comprovante / confirmar o pedido:\n\n` +
+          `• *Nome:* ${nome}\n` +
+          `• *Equipe:* ${equipe}\n` +
+          `• *Camiseta(s):* ${resumoPecasZap}\n` +
+          `• *Pagamento:* ${formaPagamento} — *Total: ${CONFIG_SGM.moeda(calc.total)}*`;
+        const numeroZapFinancas = CONFIG_SGM.WHATSAPP_FINANCAS_COMPROVANTE || "5561986358794";
+        const urlZapComprovante = `https://wa.me/${numeroZapFinancas}?text=${encodeURIComponent(msgComprovante)}`;
+
+        document.getElementById("btnWhatsAppPopup").href = urlZapComprovante;
+        document.getElementById("btnWhatsAppResumo").href = urlZapComprovante;
+        document.getElementById("valorPopupPix").innerHTML =
+          `Valor total do seu pedido: <strong style="color:var(--sgm-marrom-escuro);">${CONFIG_SGM.moeda(calc.total)}</strong> (${CONFIG_SGM.escaparHtml(formaPagamento)})`;
+
         document.getElementById("telaSucessoPedido").classList.remove("oculto");
+        document.getElementById("modalConfirmacaoPix").classList.remove("oculto");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (erro) {
         caixaErro.textContent = "Falha ao enviar: " + erro.message;
