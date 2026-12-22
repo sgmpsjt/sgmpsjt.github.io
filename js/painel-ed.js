@@ -45,6 +45,37 @@ const ESTADO_PORTAL = {
   dadosED: criarDadosEDPadrao()
 };
 
+// URL oficial do Google Agenda incorporado no site da Paróquia São Judas Tadeu (Taguatinga-DF)
+const URL_GOOGLE_AGENDA_PAROQUIA =
+  "https://calendar.google.com/calendar/embed?wkst=1&ctz=America%2FSao_Paulo&hl=pt_BR&showTitle=0&showPrint=0&showTz=0&bgcolor=%23ffffff&src=Y183ODUxZWViMzIwYWIwOTI2M2NhY2I2OWFmMTkzYjdiMjU5ZmIyYmQ0MDVlYzRiYjNiODU2MjBjMDhkMzBkODcxQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y184YzRjMDNiNTEzOWZlNDJlNmM2ZjlkZjVmNDk4NzMzZWFjMDM0MTA1YzIwZDUwODA3YzQyYjk4MDQ2NzNiZGY5QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y18yYmEyYzA3MzQxYTMyNDZiMDljNzJjZjU5ZDEzYzFjYzQ4ZjZhY2FmOTg0OGM1Yzk3YWU3Y2M2NDYzZTFhNjU1QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y19hMWI0YWI3NDM1NjQwZmNjMDZmODI4ZDRlMTNlYWEwOGMyMGU3ZmYzMTQxNGYzZTBhNDFmNWY4OWEzMWU0NGUzQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y19lN2RlZjBmNDJlMWQ2YTllNDFiYWFjN2I3MTkzNjJjNjk0ZDMxMTE4ODViNDBkY2VlYWZkZWFhNTljNmRkOGE1QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y19lOGRjYzc5N2U2ODVhNmJhNmZhMGNlNjEzYjJlMzlkYzc4MTJjZDY0ODg4NWYzNmFjMDE2NTU2MzQxNDQ3MmI1QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y19jNmViN2Y4OTZlYjg4ODFiMTYyNWFkYmNmMDQ3OGUwYzEzMzZkNDRjOWVjZWI2ZGFkMDI2MTBjYzdkOTg4NmZkQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y182MDEwYzI0MzdlNmJkMWIyOTcxMGJjNDk3ZGIyNDY5YjBmYjE2MTdjYWY2NDZjN2UxMmViMmU4ZThkMTdjNDQxQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y182YzY3MzZkN2YwNTZhZGEzYThiYzM2ZGZjM2ExNjJhOGM1MTFkYjRlM2E3NmY0MWVlM2E5ODk1MzRiZDc2MTY5QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y19mYWY2YTQwYTA2MTU2OTdmMTdhMTkwNzZjNDJiZDA4Mzk0NGRhNjI0MGJiMmUyMTE0MmEwMWMxMmQ5Yjk1OGY1QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y18xZDdhODBjZmEyMmI0OTA2NzMyZmExZWQ0MGU3MzY5OGYyODYxZmJmOTczMGVlYzgxZmUzMDJkYzM3NDk2NGIwQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y183YTQ2NTE5ZjVlZTgwZDFmNjE1OTkwNTQ0NGY0ODViNDQ2YjRhM2MzY2VlYjhlMjdmODg4NmU0MjQ1ZmUyZGYzQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y181ZDZkODRiMTk0ZTFlMzliNmM5OWQ0YjgxZThkYWE1OGUzZjUzNWYyNmUyYjg4Y2FkNjEzM2VmOTkxMjRlOGY2QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&src=Y19kMjVhMjFhNzcxZjMwZGU3MGVjNjViN2Q4NThkODQ3YzQ2MTI0MjdiMzM2Y2NhNmNhY2I3MmNmY2MzZmJjMTkzQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&color=%23d50000&color=%234fc3f7&color=%23ab47bc&color=%23202124&color=%23ec407a&color=%230f9d58&color=%23795548&color=%237cb342&color=%234285f4&color=%23f9ab00&color=%239e9e9e&color=%23673ab7&color=%23d7ccc8&color=%23f8bbd0&mode=MONTH";
+
+/**
+ * Datas oficiais do XXI Segue-me e marcos principais extraídos do Calendário Paroquial 2027
+ */
+function criarCalendarioOficial2027() {
+  return [
+    { id: "sgm-01", titulo: "💰 BARRACÃO - SEGUE-ME (Ação de Renda)", dataInicio: "2027-02-14", dataFim: "2027-02-14", origem: "sgm", categoria: "evento_lucro", status: "confirmado", observacoes: "Domingo de Barracão reservado para o Segue-me no Calendário Paroquial." },
+    { id: "sgm-02", titulo: "Formação do Grupo Executivo / Segue-me", dataInicio: "2027-02-21", dataFim: "2027-02-21", origem: "sgm", categoria: "formacao", status: "confirmado", observacoes: "Formação oficial da equipe executiva (Comando e Espiritualizadores)." },
+    { id: "sgm-03", titulo: "Formação de Coordenadores / Segue-me", dataInicio: "2027-03-14", dataFim: "2027-03-14", origem: "sgm", categoria: "formacao", status: "confirmado", observacoes: "Formação dos coordenadores das equipes de trabalho." },
+    { id: "sgm-04", titulo: "1ª Espiritualização + 💰 BARRACÃO - SEGUE-ME", dataInicio: "2027-04-04", dataFim: "2027-04-04", origem: "sgm", categoria: "evento_lucro", status: "confirmado", observacoes: "1ª Espiritualização do XXI Encontro e 2º domingo de Barracão do Segue-me." },
+    { id: "sgm-05", titulo: "2ª Espiritualização / Segue-me", dataInicio: "2027-04-18", dataFim: "2027-04-18", origem: "sgm", categoria: "espiritualizacao", status: "confirmado", observacoes: "Preparação espiritual das equipes do XXI Encontro." },
+    { id: "sgm-06", titulo: "Formação Tios Táxi / Segue-me", dataInicio: "2027-05-02", dataFim: "2027-05-02", origem: "sgm", categoria: "formacao", status: "confirmado", observacoes: "Alinhamento com os Tios Táxi do XXI Encontro." },
+    { id: "sgm-07", titulo: "3ª Espiritualização / Segue-me", dataInicio: "2027-05-08", dataFim: "2027-05-08", origem: "sgm", categoria: "espiritualizacao", status: "confirmado", observacoes: "Sábado — 3ª Espiritualização oficial." },
+    { id: "sgm-08", titulo: "Prévia do Ensaio Geral / Segue-me", dataInicio: "2027-05-16", dataFim: "2027-05-16", origem: "sgm", categoria: "ensaio", status: "confirmado", observacoes: "Alinhamento prévio das equipes para o Ensaio Geral." },
+    { id: "sgm-09", titulo: "4ª Espiritualização / Segue-me", dataInicio: "2027-05-30", dataFim: "2027-05-30", origem: "sgm", categoria: "espiritualizacao", status: "confirmado", observacoes: "Última espiritualização antes do Ensaio Geral." },
+    { id: "sgm-10", titulo: "Ensaio Geral / Segue-me", dataInicio: "2027-06-06", dataFim: "2027-06-06", origem: "sgm", categoria: "ensaio", status: "confirmado", observacoes: "Ensaio Geral com todas as equipes de trabalho." },
+    { id: "sgm-11", titulo: "Hora Santa / Segue-me", dataInicio: "2027-06-11", dataFim: "2027-06-11", origem: "sgm", categoria: "espiritualizacao", status: "confirmado", observacoes: "Adoração e oração pelo XXI Encontro." },
+    { id: "sgm-12", titulo: "Conversa com os Pais / Segue-me", dataInicio: "2027-06-12", dataFim: "2027-06-12", origem: "sgm", categoria: "reuniao_ed", status: "confirmado", observacoes: "Encontro de orientação com os pais dos encontristas." },
+    { id: "sgm-13", titulo: "Missa de Entrega / Segue-me", dataInicio: "2027-06-16", dataFim: "2027-06-16", origem: "sgm", categoria: "missa", status: "confirmado", observacoes: "Quarta-feira — Missa de entrega das equipes antes do encontro." },
+    { id: "sgm-14", titulo: "🌟 XXI ENCONTRO DO SEGUE-ME (Data Oficial)", dataInicio: "2027-06-18", dataFim: "2027-06-20", origem: "sgm", categoria: "retiro", status: "confirmado", observacoes: "Sexta a Domingo — XXI Encontro do Segue-me • Padroeira: Nossa Senhora Aparecida." },
+    { id: "sgm-15", titulo: "Missa de Avaliação / Segue-me (1ª)", dataInicio: "2027-06-23", dataFim: "2027-06-23", origem: "sgm", categoria: "missa", status: "confirmado", observacoes: "Quarta-feira após o XXI Encontro." },
+    { id: "sgm-16", titulo: "Missa de Avaliação / Segue-me (2ª)", dataInicio: "2027-06-30", dataFim: "2027-06-30", origem: "sgm", categoria: "missa", status: "confirmado", observacoes: "Encerramento das avaliações do XXI Encontro." },
+    { id: "sgm-17", titulo: "💰 ALMOÇO - SEGUE-ME (Ação de Renda)", dataInicio: "2027-07-04", dataFim: "2027-07-04", origem: "sgm", categoria: "evento_lucro", status: "confirmado", observacoes: "Almoço paroquial reservado para o Segue-me no Calendário Paroquial." },
+    { id: "par-01", titulo: "Festa e Missa de Nossa Senhora Aparecida (Padroeira do XXI SGM)", dataInicio: "2027-10-12", dataFim: "2027-10-12", origem: "paroquia", categoria: "festa_paroquial", status: "confirmado", observacoes: "Missa às 08h na Paróquia São Judas Tadeu." },
+    { id: "par-02", titulo: "Festa do Padroeiro São Judas Tadeu (+ Barracão)", dataInicio: "2027-10-28", dataFim: "2027-10-28", origem: "paroquia", categoria: "festa_paroquial", status: "confirmado", observacoes: "Novena de 19 a 27/10; festa com barraquinhas em 23 e 24/10; dia do padroeiro em 28/10." }
+  ];
+}
+
 /**
  * Cria a estrutura inicial limpa do XXI Encontro (saldo inicial R$ 0,00 e
  * custo da camiseta R$ 0,00 aguardando cotação na malharia).
@@ -53,39 +84,8 @@ function criarDadosEDPadrao() {
   return {
     custoCamisetaMalharia: 0,
     fornecedorMalharia: "",
-    dataEncontroTexto: "A definir após divulgação do Calendário Paroquial 2027",
-    calendario2027: [
-      {
-        id: "cal-1",
-        titulo: "Escolha Oficial da Camiseta XXI SGM (Modelo 6 Eleito)",
-        dataInicio: "2027-01-24",
-        dataFim: "2027-01-24",
-        origem: "sgm",
-        categoria: "reuniao_ed",
-        status: "confirmado",
-        observacoes: "Modelo 6 (Milagre dos Pescadores — N. Sra. Aparecida) escolhido pela ED."
-      },
-      {
-        id: "cal-2",
-        titulo: "1º Evento de Renda Pós-Missa (Aguardando Calendário da Paróquia)",
-        dataInicio: "2027-03-14",
-        dataFim: "2027-03-14",
-        origem: "sgm",
-        categoria: "evento_lucro",
-        status: "aguardando_paroquia",
-        observacoes: "Confirmar data assim que a secretaria da Paróquia São Judas Tadeu divulgar a agenda."
-      },
-      {
-        id: "cal-3",
-        titulo: "Festa do Padroeiro São Judas Tadeu",
-        dataInicio: "2027-10-28",
-        dataFim: "2027-10-28",
-        origem: "paroquia",
-        categoria: "festa_paroquial",
-        status: "confirmado",
-        observacoes: "Data paroquial importante para barraca ou planejamento do calendário."
-      }
-    ],
+    dataEncontroTexto: "18, 19 e 20 de Junho de 2027 (Confirmado no Calendário Paroquial)",
+    calendario2027: criarCalendarioOficial2027(),
     eventosLucro: [
       {
         id: "ev-1",
@@ -279,10 +279,19 @@ function aplicarDadosRecebidosNuvem(resposta) {
 
   const padrao = criarDadosEDPadrao();
   const salvo = resposta.estadoED && typeof resposta.estadoED === "object" ? resposta.estadoED : {};
+  const calendarioSalvo = Array.isArray(salvo.calendario2027) ? salvo.calendario2027 : [];
+  const ehCalendarioProvisorioAntigo =
+    calendarioSalvo.length === 0 ||
+    calendarioSalvo.every((i) => ["cal-1", "cal-2", "cal-3"].includes(i.id));
+
   ESTADO_PORTAL.dadosED = {
     ...padrao,
     ...salvo,
-    calendario2027: Array.isArray(salvo.calendario2027) ? salvo.calendario2027 : padrao.calendario2027,
+    dataEncontroTexto:
+      !salvo.dataEncontroTexto || String(salvo.dataEncontroTexto).includes("A definir")
+        ? padrao.dataEncontroTexto
+        : salvo.dataEncontroTexto,
+    calendario2027: ehCalendarioProvisorioAntigo ? padrao.calendario2027 : calendarioSalvo,
     eventosLucro: Array.isArray(salvo.eventosLucro) ? salvo.eventosLucro : padrao.eventosLucro,
     orcamentoCategorias: Array.isArray(salvo.orcamentoCategorias) ? salvo.orcamentoCategorias : padrao.orcamentoCategorias,
     movimentacoesCaixa: Array.isArray(salvo.movimentacoesCaixa) ? salvo.movimentacoesCaixa : padrao.movimentacoesCaixa,
@@ -297,7 +306,22 @@ function carregarDadosLocais() {
 
   ESTADO_PORTAL.pedidosCamisetas = camisetasSalvas.map(normalizarItemCamiseta);
   ESTADO_PORTAL.preInscricoes = fichasSalvas.map(normalizarPreInscricao);
-  ESTADO_PORTAL.dadosED = estadoSalvo ? { ...criarDadosEDPadrao(), ...estadoSalvo } : criarDadosEDPadrao();
+  const padrao = criarDadosEDPadrao();
+  if (estadoSalvo) {
+    const cal = Array.isArray(estadoSalvo.calendario2027) ? estadoSalvo.calendario2027 : [];
+    const ehAntigo = cal.length === 0 || cal.every((i) => ["cal-1", "cal-2", "cal-3"].includes(i.id));
+    ESTADO_PORTAL.dadosED = {
+      ...padrao,
+      ...estadoSalvo,
+      dataEncontroTexto:
+        !estadoSalvo.dataEncontroTexto || String(estadoSalvo.dataEncontroTexto).includes("A definir")
+          ? padrao.dataEncontroTexto
+          : estadoSalvo.dataEncontroTexto,
+      calendario2027: ehAntigo ? padrao.calendario2027 : cal
+    };
+  } else {
+    ESTADO_PORTAL.dadosED = padrao;
+  }
 }
 
 function salvarDadosLocais() {
@@ -678,21 +702,25 @@ function htmlCalendarioOficial() {
     <div class="cartao">
       <div class="cabecalho-secao">
         <div>
-          <h3>📅 Calendário Oficial 2027 (SGM & Paróquia São Judas Tadeu)</h3>
-          <p>Insira aqui o calendário oficial do movimento e as datas da paróquia assim que forem divulgadas.</p>
+          <h3>📅 Calendário Oficial 2027 — XXI Segue-me (Datas Confirmadas)</h3>
+          <p>Datas oficiais do XXI Encontro, espiritualizações, formações e ações de renda sincronizadas com o calendário da Paróquia São Judas Tadeu.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="botao botao-contorno botao-pequeno" onclick="restaurarDatasOficiaisParoquia()">
+            🔄 Recarregar Datas Oficiais 2027
+          </button>
           <button type="button" class="botao botao-secundario" onclick="abrirModalDataEncontro()">
-            📌 Definir Data Oficial do XXI Encontro
+            📌 Editar Data do XXI Encontro
           </button>
           <button type="button" class="botao botao-primario" onclick="abrirModalEventoCalendario()">
-            + Adicionar Data ao Calendário
+            + Adicionar Data
           </button>
         </div>
       </div>
 
-      <div style="padding:12px 15px;background:var(--sgm-dourado-claro);border:1px solid var(--sgm-dourado);border-radius:12px;margin-bottom:16px;font-size:0.88rem;">
-        <strong>Data Oficial do XXI Encontro:</strong> ${esc(ESTADO_PORTAL.dadosED.dataEncontroTexto)}
+      <div style="padding:12px 15px;background:var(--sgm-dourado-claro);border:1px solid var(--sgm-dourado);border-radius:12px;margin-bottom:16px;font-size:0.9rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>🌟 <strong>Data Oficial do XXI Encontro:</strong> ${esc(ESTADO_PORTAL.dadosED.dataEncontroTexto)}</div>
+        <span class="etiqueta etiqueta-sucesso">💰 Barracões SGM: 14/02 e 04/04 • Almoço: 04/07</span>
       </div>
 
       <div class="tabela-wrap">
@@ -709,7 +737,7 @@ function htmlCalendarioOficial() {
           </thead>
           <tbody>
             ${lista.length === 0
-              ? `<tr><td colspan="6" style="text-align:center;color:var(--texto-suave);padding:22px;">Nenhuma data cadastrada ainda. Clique em "+ Adicionar Data ao Calendário".</td></tr>`
+              ? `<tr><td colspan="6" style="text-align:center;color:var(--texto-suave);padding:22px;">Nenhuma data cadastrada ainda. Clique em "+ Adicionar Data".</td></tr>`
               : lista.map((ev) => {
                   const temChoque = ev.origem === "sgm" && datasParoquia.has(ev.dataInicio);
                   return `
@@ -741,7 +769,47 @@ function htmlCalendarioOficial() {
         </table>
       </div>
     </div>
+
+    <!-- GOOGLE AGENDA AO VIVO DA PARÓQUIA SÃO JUDAS TADEU (ATUALIZAÇÃO AUTOMÁTICA) -->
+    <div class="cartao">
+      <div class="cabecalho-secao">
+        <div>
+          <h3>⛪ Calendário Paroquial Completo ao Vivo (Paróquia São Judas Tadeu)</h3>
+          <p>Conectado diretamente ao Google Agenda oficial da paróquia (<code>saojudastaguatinga.com.br</code>). Navegue pelos meses de 2027 para conferir todos os eventos e domingos de <strong>BARRACÃO - DISPONÍVEL</strong>.</p>
+        </div>
+        <a href="${URL_GOOGLE_AGENDA_PAROQUIA}" target="_blank" rel="noopener" class="botao botao-dourado botao-pequeno">
+          📅 Abrir em Tela Cheia ↗
+        </a>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;font-size:0.75rem;font-weight:700;">
+        <span style="background:#f9ab00;color:#1E1B18;padding:3px 9px;border-radius:99px;">Retiros / Encontros</span>
+        <span style="background:#f8bbd0;color:#1E1B18;padding:3px 9px;border-radius:99px;">Vendas / Barracão</span>
+        <span style="background:#4fc3f7;color:#1E1B18;padding:3px 9px;border-radius:99px;">Atividades Pastorais</span>
+        <span style="background:#7cb342;color:#FFFFFF;padding:3px 9px;border-radius:99px;">Missas Especiais</span>
+        <span style="background:#d50000;color:#FFFFFF;padding:3px 9px;border-radius:99px;">Arquidiocese</span>
+        <span style="background:#ec407a;color:#FFFFFF;padding:3px 9px;border-radius:99px;">Feriados</span>
+        <span style="background:#202124;color:#FFFFFF;padding:3px 9px;border-radius:99px;">Eventos</span>
+      </div>
+
+      <div style="border:1.5px solid var(--borda);border-radius:12px;overflow:hidden;background:#FFFFFF;">
+        <iframe
+          src="${URL_GOOGLE_AGENDA_PAROQUIA}"
+          title="Calendário Paroquial da Paróquia São Judas Tadeu - Taguatinga"
+          style="width:100%;height:640px;border:0;display:block;"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
   `;
+}
+
+async function restaurarDatasOficiaisParoquia() {
+  if (!window.confirm("Deseja recarregar todas as datas oficiais de 2027 do XXI Segue-me (conforme o Calendário Paroquial)?")) return;
+  ESTADO_PORTAL.dadosED.dataEncontroTexto = "18, 19 e 20 de Junho de 2027 (Confirmado no Calendário Paroquial)";
+  ESTADO_PORTAL.dadosED.calendario2027 = criarCalendarioOficial2027();
+  renderizarSubmoduloAtual();
+  await persistirEstadoGeralED("📅 Datas oficiais de 2027 sincronizadas!");
 }
 
 function abrirModalDataEncontro() {
