@@ -29,15 +29,18 @@
         <p id="resumoComprovanteTexto" style="margin-bottom:16px;color:var(--texto-suave);"></p>
         <div id="detalhesComprovantePedido" style="background:var(--sgm-fundo);border:1px solid var(--borda);border-radius:12px;padding:14px;text-align:left;margin-bottom:14px;font-size:0.9rem;"></div>
 
-        <!-- Bloco fixo com PIX + Atalho WhatsApp também na tela de resumo -->
+        <!-- Bloco fixo com pagamento (PIX ou Mercado Pago) + Atalho WhatsApp também na tela de resumo -->
         <div style="background:#FFFDF5;border:1.5px solid var(--sgm-dourado);border-radius:12px;padding:14px;margin-bottom:16px;text-align:center;">
-          <p style="font-size:0.9rem;color:var(--sgm-marrom-escuro);font-weight:700;margin-bottom:10px;">
+          <p id="textoPagamentoResumo" style="font-size:0.9rem;color:var(--sgm-marrom-escuro);font-weight:700;margin-bottom:10px;">
             Para confirmar o pedido da camiseta, faça o PIX para <strong>61986358794</strong> e mande o comprovante pelo WhatsApp:
           </p>
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <button type="button" class="botao-medidas" style="justify-content:center;padding:10px;" onclick="copiarChavePix(this)">
+            <button id="btnCopiarPixResumo" type="button" class="botao-medidas" style="justify-content:center;padding:10px;" onclick="copiarChavePix(this)">
               📋 Copiar Chave PIX: 61986358794
             </button>
+            <a id="btnMercadoPagoResumo" href="https://link.mercadopago.com.br/sgm2027" target="_blank" rel="noopener" class="oculto" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#009EE3;color:#FFFFFF;text-decoration:none;font-weight:800;padding:13px 16px;border-radius:11px;font-size:0.96rem;">
+              💳 Pagar no Cartão de Crédito (Mercado Pago)
+            </a>
             <a id="btnWhatsAppResumo" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#16A34A;color:#FFFFFF;text-decoration:none;font-weight:800;padding:13px 16px;border-radius:11px;font-size:0.96rem;">
               💬 Chamar no WhatsApp e Enviar Comprovante
             </a>
@@ -171,18 +174,19 @@
     </div>
   </div>
 
-  <!-- Pop-up de Confirmação do Pedido: PIX + Atalho para Chamar no WhatsApp -->
+  <!-- Pop-up de Confirmação do Pedido: PIX ou Mercado Pago (Crédito) + Atalho WhatsApp -->
   <div id="modalConfirmacaoPix" class="modal-zoom oculto" role="dialog" aria-modal="true" aria-labelledby="tituloPopupPix">
     <div class="modal-medidas-caixa" style="max-width:480px;text-align:center;">
       <div style="font-size:2.6rem;line-height:1;margin-bottom:8px;">👕✅</div>
       <h2 id="tituloPopupPix" style="font-size:1.3rem;color:var(--sucesso);margin-bottom:8px;">
         Solicitação recebida!
       </h2>
-      <p style="font-size:0.96rem;color:var(--texto);line-height:1.5;margin-bottom:14px;">
+      <p id="textoPopupPagamento" style="font-size:0.96rem;color:var(--texto);line-height:1.5;margin-bottom:14px;">
         Para confirmar o pedido da camiseta, faça o <strong>PIX para 61986358794</strong> e mande o comprovante pelo <strong>WhatsApp</strong>.
       </p>
 
-      <div style="background:var(--sgm-fundo);border:1.5px solid var(--sgm-dourado);border-radius:12px;padding:12px 14px;margin-bottom:14px;">
+      <!-- Bloco exibido quando a pessoa escolhe PIX ou Dinheiro -->
+      <div id="blocoPixPopup" style="background:var(--sgm-fundo);border:1.5px solid var(--sgm-dourado);border-radius:12px;padding:12px 14px;margin-bottom:14px;">
         <div id="valorPopupPix" style="font-size:0.88rem;color:var(--texto-suave);margin-bottom:4px;"></div>
         <div style="font-size:1.15rem;font-weight:800;color:var(--sgm-marrom-escuro);letter-spacing:0.03em;margin-bottom:8px;">
           Chave PIX: 61986358794
@@ -190,6 +194,20 @@
         <button type="button" class="botao-medidas" style="width:100%;justify-content:center;padding:9px 12px;" onclick="copiarChavePix(this)">
           📋 Copiar Chave PIX (61986358794)
         </button>
+      </div>
+
+      <!-- Bloco exibido quando a pessoa escolhe Cartão de Crédito (Mercado Pago) -->
+      <div id="blocoMercadoPagoPopup" class="oculto" style="background:#EFF9FF;border:1.5px solid #009EE3;border-radius:12px;padding:12px 14px;margin-bottom:14px;">
+        <div id="valorPopupCredito" style="font-size:0.92rem;color:#075985;font-weight:700;margin-bottom:10px;"></div>
+        <a
+          id="btnMercadoPagoPopup"
+          href="https://link.mercadopago.com.br/sgm2027"
+          target="_blank"
+          rel="noopener"
+          style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#009EE3;color:#FFFFFF;text-decoration:none;font-weight:800;font-size:1rem;padding:14px 16px;border-radius:12px;box-shadow:0 6px 16px rgba(0,158,227,0.32);"
+        >
+          💳 Pagar agora no Mercado Pago
+        </a>
       </div>
 
       <a
@@ -212,7 +230,7 @@
     </div>
   </div>
 
-  <script src="./js/config-portal.js?v=5"></script>
+  <script src="./js/config-portal.js?v=6"></script>
   <script>
     // Lista das peças que a pessoa está pedindo neste mesmo formulário (corte único Tradicional PP ao EXG)
     let pecasDoPedido = [
@@ -464,8 +482,39 @@
 
         document.getElementById("btnWhatsAppPopup").href = urlZapComprovante;
         document.getElementById("btnWhatsAppResumo").href = urlZapComprovante;
-        document.getElementById("valorPopupPix").innerHTML =
-          `Valor total do seu pedido: <strong style="color:var(--sgm-marrom-escuro);">${CONFIG_SGM.moeda(calc.total)}</strong> (${CONFIG_SGM.escaparHtml(formaPagamento)})`;
+
+        const ehCredito = formaPagamento.toLowerCase().includes("crédito") || formaPagamento.toLowerCase().includes("credito");
+        const urlMercadoPago = CONFIG_SGM.LINK_MERCADO_PAGO_CREDITO || "https://link.mercadopago.com.br/sgm2027";
+        document.getElementById("btnMercadoPagoPopup").href = urlMercadoPago;
+        document.getElementById("btnMercadoPagoResumo").href = urlMercadoPago;
+
+        if (ehCredito) {
+          // Fluxo específico de Cartão de Crédito -> Mercado Pago + comprovante no WhatsApp
+          document.getElementById("textoPopupPagamento").innerHTML =
+            `Para confirmar o pedido da camiseta no <strong>Cartão de Crédito</strong>, clique abaixo para pagar pelo <strong>Mercado Pago</strong> e depois mande o comprovante pelo <strong>WhatsApp</strong>.`;
+          document.getElementById("valorPopupCredito").innerHTML =
+            `Valor a informar no Mercado Pago: <strong style="font-size:1.1rem;color:#0369A1;">${CONFIG_SGM.moeda(calc.total)}</strong>`;
+          document.getElementById("blocoPixPopup").classList.add("oculto");
+          document.getElementById("blocoMercadoPagoPopup").classList.remove("oculto");
+
+          document.getElementById("textoPagamentoResumo").innerHTML =
+            `Para confirmar seu pedido no <strong>Cartão de Crédito</strong> (${CONFIG_SGM.moeda(calc.total)}), conclua o pagamento pelo <strong>Mercado Pago</strong> e envie o comprovante no WhatsApp:`;
+          document.getElementById("btnCopiarPixResumo").classList.add("oculto");
+          document.getElementById("btnMercadoPagoResumo").classList.remove("oculto");
+        } else {
+          // Fluxo PIX / Dinheiro -> Chave PIX 61986358794 + comprovante no WhatsApp
+          document.getElementById("textoPopupPagamento").innerHTML =
+            `Para confirmar o pedido da camiseta, faça o <strong>PIX para 61986358794</strong> e mande o comprovante pelo <strong>WhatsApp</strong>.`;
+          document.getElementById("valorPopupPix").innerHTML =
+            `Valor total do seu pedido: <strong style="color:var(--sgm-marrom-escuro);">${CONFIG_SGM.moeda(calc.total)}</strong> (${CONFIG_SGM.escaparHtml(formaPagamento)})`;
+          document.getElementById("blocoPixPopup").classList.remove("oculto");
+          document.getElementById("blocoMercadoPagoPopup").classList.add("oculto");
+
+          document.getElementById("textoPagamentoResumo").innerHTML =
+            `Para confirmar o pedido da camiseta, faça o PIX para <strong>61986358794</strong> e mande o comprovante pelo WhatsApp:`;
+          document.getElementById("btnCopiarPixResumo").classList.remove("oculto");
+          document.getElementById("btnMercadoPagoResumo").classList.add("oculto");
+        }
 
         document.getElementById("telaSucessoPedido").classList.remove("oculto");
         document.getElementById("modalConfirmacaoPix").classList.remove("oculto");

@@ -19,8 +19,9 @@ const CONFIG_SGM = {
   ANO: 2027,
   PADROEIRA: "Nossa Senhora Aparecida",
 
-  // Chave PIX e WhatsApp da Pasta de Finanças para confirmação e envio de comprovante
+  // Chave PIX, link Mercado Pago (Crédito) e WhatsApp da Pasta de Finanças
   PIX_CHAVE_CAMISETAS: "61986358794",
+  LINK_MERCADO_PAGO_CREDITO: "https://link.mercadopago.com.br/sgm2027",
   WHATSAPP_FINANCAS_COMPROVANTE: "5561986358794",
 
   // Camiseta Oficial Vencedora (Modelo 6 — Milagre dos Pescadores)
